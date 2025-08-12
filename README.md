@@ -1,139 +1,173 @@
 # Everyday Mission Scheduler - Next.js
 
-A Next.js application for tracking daily, weekly, and monthly missions with calendar integration.
+A modern, responsive Next.js application for tracking daily, weekly, and monthly missions with calendar integration and user authentication.
 
-## Features
+## ✨ Features
 
-- 🔐 User authentication with Clerk
-- 📅 Mission tracking with progress bars
-- 🗓️ Calendar integration with Toast UI Calendar
-- 🎯 Achievement and reward system
-- ✨ Smooth animations with React Spring
-- 🎨 Modern UI with Tailwind CSS
+- 🔐 **User Authentication** with Clerk
+- 📅 **Interactive Calendar** with mission scheduling
+- 🎯 **Mission Tracking** with progress bars
+- 🎨 **Modern UI** with Tailwind CSS
+- ✨ **Smooth Animations** with React Spring
+- 📱 **Responsive Design** for all devices
+- 🔄 **Real-time Updates** with React hooks
 
-## Tech Stack
+## 🚀 Tech Stack
 
 - **Framework**: Next.js 15 with App Router
 - **Authentication**: Clerk
 - **Styling**: Tailwind CSS
 - **Animations**: React Spring
-- **Calendar**: Toast UI Calendar
 - **UI Components**: Radix UI
 - **Icons**: Lucide React
 - **Language**: TypeScript
+- **State Management**: React Hooks
 
-## Getting Started
-
-### Prerequisites
+## 📋 Prerequisites
 
 - Node.js 18+
 - npm or yarn
-- Clerk account
+- Clerk account for authentication
 
-### Installation
+## 🛠️ Installation
 
-1. Clone the repository:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/LeeJinnccucs/everyday-mission-scheduler-next.git
+   cd everyday-mission-scheduler-next
+   ```
 
-```bash
-git clone <repository-url>
-cd everyday-mission-scheduler-next
-```
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-3. Set up environment variables:
+3. **Set up environment variables**
    Create a `.env.local` file in the root directory:
+   ```env
+   # Clerk Configuration
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key_here
+   CLERK_SECRET_KEY=your_secret_key_here
+   
+   # Optional: Clerk URLs
+   NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+   NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/
+   ```
 
-```env
-# Clerk Configuration
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key_here
-CLERK_SECRET_KEY=your_secret_key_here
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-# Optional: Clerk URLs
-NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
-NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
-NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/
-NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/
-```
+5. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-4. Run the development server:
-
-```bash
-npm run dev
-```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
-├── app/
-│   ├── globals.css          # Global styles
-│   ├── layout.tsx           # Root layout with Clerk provider
-│   └── page.tsx             # Main dashboard page
-├── components/
-│   ├── Dialog.tsx           # Reusable dialog component
-│   ├── MissionList.tsx      # Mission list with progress bars
-│   ├── Sidebar.tsx          # Animated sidebar with calendar
-│   └── UserMenu.tsx         # User menu with dropdown
-└── types/
-    └── toast-ui-calendar.d.ts  # TypeScript declarations
+├── app/                    # Next.js App Router
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout with Clerk provider
+│   └── page.tsx           # Main dashboard page
+├── components/             # Reusable components
+│   ├── Dialog.tsx         # Modal dialog component
+│   ├── MissionList.tsx    # Mission list with progress bars
+│   ├── Sidebar.tsx        # Animated sidebar with calendar
+│   ├── SimpleCalendar.tsx # Custom calendar component
+│   └── UserMenu.tsx       # User menu with dropdown
+├── types/                  # TypeScript type definitions
+│   └── toast-ui-calendar.d.ts
+└── middleware.ts           # Clerk authentication middleware
 ```
 
-## Key Components
+## 🎯 Key Components
 
 ### MissionList
-
-Displays daily, weekly, and monthly missions with progress tracking.
+Displays daily, weekly, and monthly missions with progress tracking and visual indicators.
 
 ### Sidebar
-
-Animated sidebar with:
-
-- Calendar view using Toast UI Calendar
+Animated sidebar featuring:
+- Interactive calendar view
 - Achievement tracking
-- Progress bars for different time periods
+- Progress visualization
+
+### SimpleCalendar
+Custom-built calendar component with:
+- Month navigation
+- Date selection
+- Mission scheduling capabilities
+- Responsive grid layout
 
 ### UserMenu
+User profile management with:
+- Profile information display
+- Mission editing options
+- Settings and sign-out functionality
 
-User profile menu with:
-
-- Profile information
-- Mission editing
-- Settings
-- Sign out functionality
-
-## Development
-
-### Available Scripts
+## 🚀 Available Scripts
 
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
 
-### Adding New Features
+## 🔧 Development
 
+### Adding New Features
 1. Create new components in `src/components/`
 2. Add new pages in `src/app/` following Next.js App Router conventions
 3. Update types in `src/types/` as needed
 
-## Deployment
+### Code Style
+- Use TypeScript for type safety
+- Follow ESLint configuration
+- Use Tailwind CSS for styling
+- Implement responsive design patterns
 
-The app can be deployed to Vercel, Netlify, or any other Next.js-compatible platform.
+## 🚀 Deployment
 
-## Contributing
+### CI/CD Pipeline
+This project includes GitHub Actions workflows for:
+- **Continuous Integration**: Automated testing and building
+- **Deployment**: Production deployment on main branch push
+- **Preview Deployments**: Automatic previews for pull requests
+
+### Deployment Platforms
+The app can be deployed to:
+- **Vercel** (recommended for Next.js)
+- **Netlify**
+- **AWS Amplify**
+- Any other Next.js-compatible platform
+
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## License
+## 📝 License
 
-MIT License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- **Next.js** team for the amazing framework
+- **Clerk** for authentication services
+- **Tailwind CSS** for the utility-first CSS framework
+- **Radix UI** for accessible component primitives
+
+## 📞 Support
+
+If you have any questions or need help:
+- Open an issue on GitHub
+- Check the documentation
+- Review the code examples
+
+---
+
+**Built with ❤️ using Next.js and modern web technologies**
