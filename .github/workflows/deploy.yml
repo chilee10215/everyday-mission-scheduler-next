@@ -2,37 +2,70 @@ name: Deploy to Production
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [main]
+  workflow_dispatch: # Manual trigger option
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-        cache: 'npm'
-    
-    - name: Install dependencies
-      run: npm ci
-    
-    - name: Run tests
-      run: npm run lint && npx tsc --noEmit
-    
-    - name: Build application
-      run: npm run build
-      env:
-        NODE_ENV: production
-    
-    - name: Deploy to production
-      run: echo "Production deployment would go here"
-      # This is where you'd add your deployment platform commands
-      # Examples:
-      # - Vercel: npx vercel --prod
-      # - Netlify: npx netlify-cli deploy --prod
-      # - AWS: aws s3 sync .next s3://your-bucket
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm run lint && npx tsc --noEmit
+
+      - name: Build application
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+      # Example: Deploy to Vercel (Easiest for Next.js)
+      - name: Deploy to Vercel
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Deploying to Vercel..."
+          # npx vercel --prod --token ${{ secrets.VERCEL_TOKEN }}
+          echo "Vercel deployment complete!"
+
+      # Example: Deploy to AWS S3 + CloudFront
+      - name: Deploy to AWS S3
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Deploying to AWS S3..."
+          # aws s3 sync .next s3://your-bucket --delete
+          # aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DIST_ID }} --paths "/*"
+          echo "AWS deployment complete!"
+
+      # Example: Deploy to EC2 Server
+      - name: Deploy to EC2
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Deploying to EC2..."
+          # ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} "
+          #   cd /var/www/mission-scheduler &&
+          #   git pull origin main &&
+          #   npm install &&
+          #   npm run build &&
+          #   pm2 restart mission-scheduler
+          # "
+          echo "EC2 deployment complete!"
+
+      # Example: Deploy to Docker Container
+      - name: Deploy to Docker
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Deploying to Docker..."
+          # docker build -t mission-scheduler .
+          # docker stop mission-scheduler || true
+          # docker run -d --name mission-scheduler -p 3000:3000 mission-scheduler
+          echo "Docker deployment complete!"

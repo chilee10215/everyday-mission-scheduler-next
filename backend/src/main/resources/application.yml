@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: mission_scheduler
+      username: admin
+      password: password123
+      authentication-database: admin
+
+jwt:
+  secret: your-secret-key-here-make-it-long-and-secure-in-production
+  expiration: 86400000 # 24 hours in milliseconds
+
+cors:
+  allowed-origins: http://localhost:3000,http://localhost:3001,http://localhost:3002
+
+logging:
+  level:
+    com.missionscheduler: DEBUG
+    org.springframework.security: DEBUG

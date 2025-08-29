@@ -32,23 +32,26 @@ A modern, responsive Next.js application for tracking daily, weekly, and monthly
 ## 🛠️ Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/LeeJinnccucs/everyday-mission-scheduler-next.git
    cd everyday-mission-scheduler-next
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Set up environment variables**
    Create a `.env.local` file in the root directory:
+
    ```env
    # Clerk Configuration
    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key_here
    CLERK_SECRET_KEY=your_secret_key_here
-   
+
    # Optional: Clerk URLs
    NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
    NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
@@ -57,6 +60,7 @@ A modern, responsive Next.js application for tracking daily, weekly, and monthly
    ```
 
 4. **Run the development server**
+
    ```bash
    npm run dev
    ```
@@ -67,42 +71,57 @@ A modern, responsive Next.js application for tracking daily, weekly, and monthly
 ## 📁 Project Structure
 
 ```
-src/
-├── app/                    # Next.js App Router
-│   ├── globals.css        # Global styles
-│   ├── layout.tsx         # Root layout with Clerk provider
-│   └── page.tsx           # Main dashboard page
-├── components/             # Reusable components
-│   ├── Dialog.tsx         # Modal dialog component
-│   ├── MissionList.tsx    # Mission list with progress bars
-│   ├── Sidebar.tsx        # Animated sidebar with calendar
-│   ├── SimpleCalendar.tsx # Custom calendar component
-│   └── UserMenu.tsx       # User menu with dropdown
-├── types/                  # TypeScript type definitions
-│   └── toast-ui-calendar.d.ts
-└── middleware.ts           # Clerk authentication middleware
+everyday-mission-scheduler-next/
+├── src/                    # Next.js Frontend App
+│   ├── app/               # Next.js App Router
+│   │   ├── globals.css    # Global styles
+│   │   ├── layout.tsx     # Root layout with Clerk provider
+│   │   └── page.tsx       # Main dashboard page
+│   ├── components/        # Reusable components
+│   │   ├── Dialog.tsx     # Modal dialog component
+│   │   ├── MissionList.tsx # Mission list with progress bars
+│   │   ├── Sidebar.tsx    # Animated sidebar with calendar
+│   │   ├── SimpleCalendar.tsx # Custom calendar component
+│   │   └── UserMenu.tsx   # User menu with dropdown
+│   └── types/             # TypeScript type definitions
+│       └── toast-ui-calendar.d.ts
+├── backend/               # Spring Boot Backend API
+│   ├── src/              # Java source code
+│   ├── pom.xml           # Maven dependencies
+│   └── application.yml   # Spring Boot configuration
+├── mongo-init/           # MongoDB initialization scripts
+├── middleware.ts         # Clerk authentication middleware
+├── docker-compose.yml    # MongoDB + services
+└── README.md
 ```
 
 ## 🎯 Key Components
 
 ### MissionList
+
 Displays daily, weekly, and monthly missions with progress tracking and visual indicators.
 
 ### Sidebar
+
 Animated sidebar featuring:
+
 - Interactive calendar view
 - Achievement tracking
 - Progress visualization
 
 ### SimpleCalendar
+
 Custom-built calendar component with:
+
 - Month navigation
 - Date selection
 - Mission scheduling capabilities
 - Responsive grid layout
 
 ### UserMenu
+
 User profile management with:
+
 - Profile information display
 - Mission editing options
 - Settings and sign-out functionality
@@ -117,11 +136,13 @@ User profile management with:
 ## 🔧 Development
 
 ### Adding New Features
+
 1. Create new components in `src/components/`
 2. Add new pages in `src/app/` following Next.js App Router conventions
 3. Update types in `src/types/` as needed
 
 ### Code Style
+
 - Use TypeScript for type safety
 - Follow ESLint configuration
 - Use Tailwind CSS for styling
@@ -130,13 +151,17 @@ User profile management with:
 ## 🚀 Deployment
 
 ### CI/CD Pipeline
+
 This project includes GitHub Actions workflows for:
+
 - **Continuous Integration**: Automated testing and building
 - **Deployment**: Production deployment on main branch push
 - **Preview Deployments**: Automatic previews for pull requests
 
 ### Deployment Platforms
+
 The app can be deployed to:
+
 - **Vercel** (recommended for Next.js)
 - **Netlify**
 - **AWS Amplify**
@@ -164,6 +189,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 If you have any questions or need help:
+
 - Open an issue on GitHub
 - Check the documentation
 - Review the code examples
